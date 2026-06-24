@@ -13,8 +13,12 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/v1/users")
 public class UserController {
 
-   @Autowired
-   private UserServics userServics;
+
+    public UserController(UserServics userServics) {
+        this.userServics = userServics;
+    }
+
+    private UserServics userServics;
 
     @GetMapping("/{userId}")
     public ResponseEntity<UserResponce> getUserProfile(@PathVariable String userId) {
